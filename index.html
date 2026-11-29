@@ -1,1 +1,84 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GTV Play</title><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script defer src="app.js"></script></head><body><header><a class="logo" href="index.html"><img src="https://i.ibb.co/JFCZKJ3N/Chat-GPT-Image-24-jul-2026-10-38-20.png"> GTV <b>PLAY</b></a><button id="menu">☰</button><nav id="nav"><a href="#tv">Televisión</a><a href="#radio">Emisoras</a><a href="#news">Noticias</a><a href="#programas">Programación</a><a href="#podcasts">Pódcast</a><a href="#especiales">Especiales</a><a href="#infantil">Infantil</a></nav><a href="admin.html">Administrar</a></header><main><section class="hero"><small>PLATAFORMA DIGITAL</small><h1>Historias que nos unen.<br><span>Contenidos que conectan.</span></h1><p>Televisión, radio, noticias y entretenimiento en un solo lugar.</p><a class="button" href="#tv">Explorar GTV Play</a></section><section id="tv"><h2>Televisión en vivo</h2><div class="grid" id="channels">Conecta Supabase para mostrar los canales.</div></section><section id="radio"><h2>Emisoras</h2><div class="grid" id="radios"></div></section><section id="news"><h2>Últimas noticias</h2><div class="grid" id="newsgrid"></div></section><section id="programas"><h2>Programación</h2><div class="grid" id="schedule"></div></section><section id="podcasts"><h2>Pódcast</h2><div class="grid" id="podcastsgrid"></div></section><section id="especiales"><h2>Especiales</h2><div class="grid" id="specials"></div></section><section id="infantil"><h2>Infantil</h2><div class="grid" id="kids"></div></section></main><footer>GTV PLAY · Una plataforma de GTV Medios</footer></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="Gamarra TV Multimedia: televisión, radio, noticias y contenidos audiovisuales.">
+  <title>Gamarra TV Multimedia | Comunicación local</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topline"><div class="wrap topline-inner"><span>GAMARRA TV MULTIMEDIA</span><span>Información · Cultura · Entretenimiento</span></div></div>
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#" aria-label="Gamarra TV Multimedia, inicio">
+        <img src="https://cdn.phototourl.com/member/2026-11-29-c7441293-c29f-4cd4-b7fe-9ec76473815e.png" alt="Logo Gamarra TV Multimedia">
+        <span><b>GAMARRA TV</b><small>MULTIMEDIA</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <nav id="mainNav">
+        <a class="active" href="#inicio">Inicio</a><a href="#senal">En vivo</a><a href="#radio">Radio</a><a href="#noticias">Noticias</a><a href="#programas">Programas</a><a href="#multimedia">Multimedia</a>
+      </nav>
+      <a class="admin-link" href="admin.html">Iniciar sesión</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> TU MEDIO DE COMUNICACIÓN LOCAL</div>
+        <h1>La información<br><em>nos conecta.</em></h1>
+        <p>Un espacio para conocer lo que pasa, descubrir nuestras historias y disfrutar de contenidos para toda la comunidad.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#senal">Ver señal en vivo <span>↗</span></a><a class="text-link" href="#noticias">Explorar noticias →</a></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image"></div>
+        <div class="hero-caption"><span class="live-dot"></span><div><b>Gamarra TV</b><small>Señal en vivo</small></div><span class="play">▶</span></div>
+        <div class="hero-stamp">GTV<br><small>MULTIMEDIA</small></div>
+      </div>
+    </section>
+
+    <section class="ticker"><div class="wrap ticker-inner"><b>GTV AL DÍA</b><span>Una plataforma de televisión, radio, noticias y producción audiovisual.</span><a href="#noticias">Conoce más →</a></div></section>
+
+    <section class="section wrap" id="senal">
+      <div class="section-heading"><div><span class="kicker">EN DIRECTO</span><h2>Estamos en pantalla</h2></div><a class="all-link" href="#senal">Ver señal completa ↗</a></div>
+      <div class="live-layout">
+        <div class="video-frame"><div class="video-placeholder"><div class="big-play">▶</div><span>GAMARRA TV · SEÑAL EN VIVO</span><small>El reproductor se configurará desde el panel administrativo</small></div></div>
+        <aside class="live-aside"><span class="live-pill"><i></i> TRANSMISIÓN</span><h3>Gamarra TV en vivo</h3><p>Conéctate con nuestra programación y acompaña los contenidos que tenemos para ti.</p><div class="aside-meta"><span>📺</span><div><b>Señal principal</b><small>Televisión digital</small></div></div><a class="btn btn-dark" href="#contacto">Más información</a></aside>
+      </div>
+    </section>
+
+    <section class="section soft-section" id="radio"><div class="wrap">
+      <div class="section-heading"><div><span class="kicker">SONIDO LOCAL</span><h2>Escucha nuestras emisoras</h2></div><a class="all-link" href="#radio">Todas las emisoras ↗</a></div>
+      <div class="radio-grid">
+        <article class="radio-card radio-main"><div class="radio-art"><span>GTV</span><b>RADIO</b><div class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="radio-info"><span class="kicker">EMISORA DIGITAL</span><h3>Gamarra TV Radio</h3><p>La compañía que te conecta.</p><button class="round-play" data-play="Gamarra TV Radio">▶</button></div></article>
+        <article class="radio-card"><div class="radio-icon">♫</div><div><span class="kicker">RADIO ONLINE</span><h3>San Alberto TV Radio</h3><p>Voces, música e información.</p><button class="small-play" data-play="San Alberto TV Radio">Escuchar ↗</button></div></article>
+        <article class="radio-card"><div class="radio-icon">♪</div><div><span class="kicker">RADIO ONLINE</span><h3>La Voz de San Alberto</h3><p>Una señal para nuestra gente.</p><button class="small-play" data-play="La Voz de San Alberto">Escuchar ↗</button></div></article>
+      </div>
+      <div class="audio-status" id="audioStatus">Selecciona una emisora para iniciar la reproducción cuando esté configurada.</div>
+    </div></section>
+
+    <section class="section wrap" id="noticias">
+      <div class="section-heading"><div><span class="kicker">ACTUALIDAD</span><h2>Noticias que nos acercan</h2><p class="section-intro">Historias, hechos y voces de nuestro territorio.</p></div><a class="all-link" href="noticias.html">Todas las noticias ↗</a></div>
+      <div class="news-grid">
+        <article class="news-card featured-news"><div class="news-photo photo-one"><span>GTV NOTICIAS</span></div><div class="news-content"><span class="category">COMUNIDAD</span><h3>La actualidad de Gamarra y la región, en un solo lugar</h3><p>Muy pronto encontrarás aquí las principales noticias y reportajes de nuestro equipo.</p><a href="noticias.html">Leer noticias →</a></div></article>
+        <article class="news-card"><div class="news-photo photo-two"><span>INFORMACIÓN</span></div><div class="news-content"><span class="category">INFORMACIÓN LOCAL</span><h3>Historias que merecen ser contadas</h3><p>Un espacio para las voces de nuestra comunidad.</p><a href="noticias.html">Explorar →</a></div></article>
+        <article class="news-card"><div class="news-photo photo-three"><span>REGIÓN</span></div><div class="news-content"><span class="category">REGIÓN</span><h3>Conectados con lo que sucede a nuestro alrededor</h3><p>Información cercana, clara y oportuna.</p><a href="noticias.html">Explorar →</a></div></article>
+      </div>
+    </section>
+
+    <section class="program-band" id="programas"><div class="wrap program-inner"><div><span class="kicker light">CONTENIDO ORIGINAL</span><h2>Programas para<br>informar y compartir.</h2><p>Conoce nuestras producciones, espacios de conversación y contenidos especiales.</p><a class="btn btn-light" href="programas.html">Conocer programas ↗</a></div><div class="program-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="screen-symbol">▶</div><span>GTV<br>MULTIMEDIA</span></div></div></section>
+
+    <section class="section wrap" id="multimedia"><div class="section-heading"><div><span class="kicker">EN IMÁGENES Y VIDEO</span><h2>Explora nuestro contenido</h2></div><a class="all-link" href="multimedia.html">Ir a multimedia ↗</a></div><div class="media-grid"><a class="media-tile media-large" href="multimedia.html"><span>01 / FOTOGRAFÍA</span><b>Momentos de nuestra comunidad</b><i>↗</i></a><a class="media-tile media-video" href="multimedia.html"><span>02 / VIDEO</span><b>Producciones GTV</b><i>▶</i></a><a class="media-tile media-podcast" href="multimedia.html"><span>03 / AUDIO</span><b>Voces y conversaciones</b><i>♫</i></a></div></section>
+
+    <section class="contact-strip" id="contacto"><div class="wrap contact-inner"><div><span class="kicker light">SIGAMOS CONECTADOS</span><h2>Gamarra TV Multimedia</h2><p>La voz de una comunidad que tiene mucho por contar.</p></div><a class="btn btn-light" href="mailto:contacto@gamarratv.com">Contáctanos ↗</a></div></section>
+  </main>
+
+  <footer><div class="wrap footer-main"><div class="footer-brand"><img src="https://cdn.phototourl.com/member/2026-11-29-c7441293-c29f-4cd4-b7fe-9ec76473815e.png" alt=""><div><b>GAMARRA TV MULTIMEDIA</b><small>Ecosistema de comunicación local</small></div></div><div class="footer-links"><a href="#senal">Televisión</a><a href="#radio">Radio</a><a href="#noticias">Noticias</a><a href="#programas">Programas</a><a href="#contacto">Contacto</a></div></div><div class="wrap footer-bottom"><span>© <span id="year"></span> Gamarra TV Multimedia. Todos los derechos reservados.</span><span>Una plataforma de GTV Medios</span></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>
