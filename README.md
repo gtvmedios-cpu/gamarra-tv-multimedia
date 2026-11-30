@@ -1,23 +1,18 @@
 # Gamarra TV Multimedia
 
-Sitio web inicial independiente, preparado para publicar en Vercel desde GitHub.
+Portal web responsive para el ecosistema de medios Gamarra TV Multimedia. Incluye una portada renovada y una presentación de sus seis marcas: Gamarra TV, Gamarra TV Radio, San Alberto TV, San Alberto TV Radio, Zona Joven TV y La Voz de San Alberto.
 
-## Archivos
-- `index.html`: página principal.
-- `styles.css`: diseño adaptable a computadores, tabletas y móviles.
-- `app.js`: menú móvil e interacciones iniciales.
-- `admin.html`: pantalla preliminar de acceso administrativo.
-- `noticias.html`, `programas.html`, `multimedia.html`: páginas iniciales independientes.
+## Estructura
+- `index.html`: portada y presentación del ecosistema.
+- `styles.css`: sistema visual responsive.
+- `app.js`: navegación móvil e interacciones.
+- `admin.html`: acceso administrativo con autenticación Supabase.
+- `config.js`: Project URL y clave pública publishable.
+- `noticias.html`, `programas.html`, `multimedia.html`: páginas informativas iniciales.
+- `supabase-schema.sql`: esquema de referencia del proyecto.
 
-## Publicación en Vercel
-1. Descarga y descomprime el ZIP.
-2. Sube el contenido de esta carpeta al repositorio `gamarra-tv-multimedia`.
-3. En Vercel, importa ese repositorio.
-4. Framework Preset: **Other**. Build Command: vacío. Output Directory: `.`.
-5. Pulsa Deploy.
+## Vercel
+Importa el repositorio en Vercel con Framework Preset **Other**, Build Command vacío y Output Directory `.`.
 
-## Próximo paso: Supabase
-Este primer paquete es la interfaz visual. No contiene credenciales ni conexión activa a Supabase. En el siguiente paso se preparará el esquema SQL, autenticación, tablas y almacenamiento para noticias, canales, emisoras, programas, banners y multimedia.
-
-## Personalización
-El logo se carga desde la URL entregada por el usuario. El reproductor de TV y las emisoras quedan como espacios de integración hasta configurar sus respectivas URL de transmisión.
+## Estado de integración
+La autenticación de administrador se conecta a Supabase Auth y comprueba `profiles.rol = 'admin'`. El panel CRUD, las URL de transmisión de TV/radio y la carga de contenidos requieren configuración e integración adicional. No ejecutes nuevamente los SQL si ya creaste las tablas; revisa primero el esquema real.

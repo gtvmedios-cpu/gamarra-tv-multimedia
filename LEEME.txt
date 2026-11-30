@@ -1,14 +1,28 @@
-GTV PLAY - PAQUETE INICIAL
+GAMARRA TV MULTIMEDIA — PAQUETE WEB ACTUALIZADO
 
-1) Descomprime y sube los archivos al repositorio GitHub gtv-play.
-2) Duplica config.js.example y nómbralo config.js.
-3) En config.js introduce Project URL y la clave pública publishable/anon de Supabase.
-   NO uses service_role ni claves secretas en el navegador.
-4) En Supabase > SQL Editor ejecuta supabase-schema.sql UNA sola vez. Si ya ejecutaste el SQL que te compartí en el chat, no lo repitas.
-5) Crea el usuario en Supabase > Authentication > Users.
-6) Dale rol de administrador desde SQL Editor con:
-   update public.profiles set rol='admin' where id=(select id from auth.users where email='TU_CORREO');
-   Sustituye TU_CORREO por el correo exacto del usuario.
-7) Sube config.js a GitHub para que Vercel lo publique. La clave anon/publishable es pública; la seguridad depende de RLS. Nunca publiques service_role.
+DISEÑO
+- Portada renovada con estilo tecnológico, adaptable a móviles y computadores.
+- Presentación de las seis marcas del ecosistema:
+  1. Gamarra TV
+  2. Gamarra TV Radio
+  3. San Alberto TV
+  4. San Alberto TV Radio
+  5. Zona Joven TV
+  6. La Voz de San Alberto
+- Secciones para televisión en vivo, radio, actualidad y contenidos.
 
-El panel ya tiene inicio de sesión y gestión básica de altas, edición y eliminación para los módulos incluidos. Esta primera entrega usa URLs públicas para imágenes y señales; la subida directa a Supabase Storage, páginas de detalle SEO, reproductor universal y funciones avanzadas se implementan en la siguiente etapa.
+SUPABASE
+- config.js contiene el Project URL y la clave pública publishable entregados por el propietario.
+- La clave publishable está diseñada para uso público en el navegador. Nunca agregues service_role ni claves secretas a este repositorio.
+- El acceso administrativo valida credenciales con Supabase Auth y consulta profiles.rol para verificar el rol admin.
+- El formulario de acceso es funcional si el proyecto Supabase tiene la tabla profiles con la columna rol y las políticas RLS adecuadas.
+
+IMPORTANTE: esta entrega es una actualización visual y una base de conexión. Los reproductores no emitirán hasta configurar las URL reales de cada canal/emisora en Supabase. Los módulos de creación, edición y publicación de contenidos del panel administrativo aún requieren integración.
+
+PUBLICACIÓN EN VERCEL
+1. Sube el contenido de esta carpeta al repositorio GitHub.
+2. En Vercel, importa o actualiza el repositorio.
+3. Framework Preset: Other. Build Command: vacío. Output Directory: .
+4. Despliega el proyecto.
+
+No se modificó ni se ejecutó el esquema SQL de Supabase. Antes de aplicar cambios a la base de datos, revisa el esquema existente para evitar duplicados o pérdida de datos.
