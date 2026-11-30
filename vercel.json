@@ -1,0 +1,22 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/medios", "destination": "/medios.html" },
+    { "source": "/senal", "destination": "/senal.html" },
+    { "source": "/radio", "destination": "/radio.html" },
+    { "source": "/noticias", "destination": "/noticias.html" },
+    { "source": "/programas", "destination": "/programas.html" },
+    { "source": "/multimedia", "destination": "/multimedia.html" },
+    { "source": "/contacto", "destination": "/contacto.html" },
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/gamarra-tv", "destination": "/gamarra-tv.html" },
+    { "source": "/gamarra-tv-radio", "destination": "/gamarra-tv-radio.html" },
+    { "source": "/san-alberto-tv", "destination": "/san-alberto-tv.html" },
+    { "source": "/san-alberto-tv-radio", "destination": "/san-alberto-tv-radio.html" },
+    { "source": "/zona-joven-tv", "destination": "/zona-joven-tv.html" },
+    { "source": "/la-voz-de-san-alberto", "destination": "/la-voz-de-san-alberto.html" },
+    { "source": "/noticias/:slug", "destination": "/noticia.html?slug=:slug" }
+  ]
+}

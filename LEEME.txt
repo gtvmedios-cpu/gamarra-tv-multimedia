@@ -26,3 +26,10 @@ PUBLICACIÓN EN VERCEL
 4. Despliega el proyecto.
 
 No se modificó ni se ejecutó el esquema SQL de Supabase. Antes de aplicar cambios a la base de datos, revisa el esquema existente para evitar duplicados o pérdida de datos.
+
+PÁGINAS INDIVIDUALES Y SLUGS
+- Cada opción principal del menú tiene una subpágina propia.
+- Las seis marcas cuentan con páginas independientes.
+- noticias.html consulta la tabla noticias de Supabase y muestra enlaces con slug.
+- /noticias/mi-noticia carga el detalle por la columna slug.
+- La tabla noticias debe tener slug único y permitir lectura pública solo de publicaciones visibles.

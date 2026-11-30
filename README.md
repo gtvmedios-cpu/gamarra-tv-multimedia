@@ -16,3 +16,7 @@ Importa el repositorio en Vercel con Framework Preset **Other**, Build Command v
 
 ## Estado de integración
 La autenticación de administrador se conecta a Supabase Auth y comprueba `profiles.rol = 'admin'`. El panel CRUD, las URL de transmisión de TV/radio y la carga de contenidos requieren configuración e integración adicional. No ejecutes nuevamente los SQL si ya creaste las tablas; revisa primero el esquema real.
+
+## Páginas y enlaces amigables
+Cada sección principal tiene una página propia: `medios.html`, `senal.html`, `radio.html`, `noticias.html`, `programas.html`, `multimedia.html` y `contacto.html`. Cada una de las seis marcas también tiene su propia página HTML.
+Las noticias se listan desde la tabla `noticias` de Supabase. Cada tarjeta enlaza a `/noticias/EL-SLUG`, y la página de detalle busca la noticia por su columna `slug`. Para que funcione, la tabla debe tener una columna `slug` única y una política RLS que permita leer noticias publicadas sin exponer borradores.
