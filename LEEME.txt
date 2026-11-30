@@ -33,3 +33,11 @@ PÁGINAS INDIVIDUALES Y SLUGS
 - noticias.html consulta la tabla noticias de Supabase y muestra enlaces con slug.
 - /noticias/mi-noticia carga el detalle por la columna slug.
 - La tabla noticias debe tener slug único y permitir lectura pública solo de publicaciones visibles.
+
+
+ROLES ADMINISTRATIVOS PARA TODOS
+- Para asignar admin a todos los perfiles actuales y futuros, ejecuta una sola vez supabase/activar-admin-para-todos.sql en Supabase > SQL Editor.
+- Esta migración corresponde a public.profiles.rol, que es la columna consultada por el acceso administrativo de este proyecto.
+- La migración cambia el rol de todos los perfiles existentes a admin y modifica el trigger de registro para que las nuevas cuentas también reciban admin.
+- IMPORTANTE: si el registro público está habilitado, cualquier persona que consiga crear una cuenta tendrá acceso administrativo completo. Deshabilita el registro público o limita quién puede crear cuentas si no deseas acceso abierto a desconocidos.
+- No ejecutes supabase-schema.sql completo sobre una base de datos existente; utiliza únicamente la migración anterior y revisa primero cualquier diferencia de esquema.
