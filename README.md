@@ -15,7 +15,7 @@ Portal web responsive para el ecosistema de medios Gamarra TV Multimedia. Incluy
 Importa el repositorio en Vercel con Framework Preset **Other**, Build Command vacío y Output Directory `.`.
 
 ## Estado de integración
-La autenticación de administrador se conecta a Supabase Auth y comprueba `profiles.rol = 'admin'`. El panel CRUD, las URL de transmisión de TV/radio y la carga de contenidos requieren configuración e integración adicional. No ejecutes nuevamente los SQL si ya creaste las tablas; revisa primero el esquema real.
+La autenticación de administrador se conecta a Supabase Auth y comprueba `profiles.rol = 'admin'`. El panel administrativo incluye operaciones CRUD para canales, emisoras, noticias, programas, podcasts, especiales, infantil y banners. Su funcionamiento requiere que existan las tablas indicadas en `supabase-schema.sql` y que las políticas RLS permitan las operaciones al rol `admin`. No ejecutes nuevamente los SQL si ya creaste las tablas; revisa primero el esquema real.
 
 ## Páginas y enlaces amigables
 Cada sección principal tiene una página propia: `medios.html`, `senal.html`, `radio.html`, `noticias.html`, `programas.html`, `multimedia.html` y `contacto.html`. Cada una de las seis marcas también tiene su propia página HTML.

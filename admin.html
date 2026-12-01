@@ -1,8 +1,76 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071426"><title>Acceso administrativo | Gamarra TV Multimedia</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><style>
-.admin-page{min-height:100vh;background:radial-gradient(circle at 15% 15%,#19466a 0,transparent 34%),linear-gradient(130deg,#061222,#0c2742);display:grid;place-items:center;padding:28px;position:relative;overflow:hidden}.admin-page:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:42px 42px}.admin-card{width:min(460px,100%);position:relative;background:#fff;border-radius:18px;padding:38px;box-shadow:0 30px 90px #0005}.admin-card-head{display:flex;align-items:center;gap:12px;margin-bottom:28px}.admin-card-head img{width:54px;height:54px;object-fit:contain}.admin-card-head b,.admin-card-head small{display:block}.admin-card-head b{font:900 13px Manrope}.admin-card-head small{font-size:9px;letter-spacing:2px;color:#8290a1;margin-top:5px}.admin-card .eyebrow{color:#e15b56}.admin-card h1{font:900 29px Manrope;letter-spacing:-1px;margin:12px 0 8px}.admin-card>p{font-size:11px;line-height:1.7;color:#718095;margin-bottom:25px}.admin-card label{display:block;font-size:10px;font-weight:800;margin:16px 0 7px}.admin-card input{width:100%;padding:14px;border:1px solid #dce4eb;border-radius:8px;font:inherit;font-size:12px;outline:none}.admin-card input:focus{border-color:#328eaa;box-shadow:0 0 0 3px #328eaa18}.admin-submit{width:100%;margin-top:22px;border:0;border-radius:8px;background:#ed625b;color:#fff;padding:15px;font-size:11px;font-weight:900;cursor:pointer}.admin-submit:disabled{opacity:.6;cursor:wait}.admin-message{min-height:20px;font-size:10px;line-height:1.6;color:#536579;margin-top:13px}.admin-back{display:inline-block;margin-top:16px;font-size:10px;font-weight:800;color:#e15b56}.admin-note{border-top:1px solid #edf0f4;margin-top:20px;padding-top:15px;color:#8a97a6;font-size:9px;line-height:1.6}@media(max-width:480px){.admin-page{padding:16px}.admin-card{padding:27px}}
-</style></head><body><main class="admin-page"><section class="admin-card"><div class="admin-card-head"><img src="https://cdn.phototourl.com/member/2026-11-29-c7441293-c29f-4cd4-b7fe-9ec76473815e.png" alt=""><div><b>GAMARRA TV</b><small>MULTIMEDIA · ADMIN</small></div></div><span class="eyebrow">ACCESO SEGURO</span><h1>Panel administrativo</h1><p>Ingresa con tu cuenta autorizada para Gamarra TV Multimedia. La autenticación se valida mediante Supabase.</p><form id="loginForm"><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="username" placeholder="tu correo electrónico" required><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required><button class="admin-submit" id="submitButton" type="submit">Iniciar sesión <span>↗</span></button></form><div class="admin-message" id="loginMessage" role="status" aria-live="polite"></div><a class="admin-back" href="/">← Volver al sitio web</a><div class="admin-note">Todas las cuentas registradas en Supabase Authentication deben tener el rol <b>admin</b> en la tabla <b>profiles</b>. El acceso se habilita después de ejecutar la migración de permisos incluida en <b>supabase/activar-admin-para-todos.sql</b>.</div></section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
-const form=document.getElementById('loginForm'),message=document.getElementById('loginMessage'),button=document.getElementById('submitButton');
-const cfg=window.GTV_CONFIG||{};const ready=window.supabase&&cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY;const client=ready?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
-form.addEventListener('submit',async e=>{e.preventDefault();if(!client){message.textContent='No fue posible cargar la conexión con Supabase. Verifica config.js y vuelve a intentar.';return;}button.disabled=true;button.textContent='Verificando acceso…';message.textContent='';try{const {data,error}=await client.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});if(error)throw error;const {data:profile,error:profileError}=await client.from('profiles').select('rol').eq('id',data.user.id).maybeSingle();if(profileError)throw profileError;if(!profile||profile.rol!=='admin'){await client.auth.signOut();throw new Error('Tu cuenta inició sesión, pero no tiene el rol de administrador. Solicita que se asigne el rol admin en Supabase.');}message.textContent='Acceso verificado correctamente. La gestión de contenidos se habilitará en la siguiente fase.';}catch(err){message.textContent=err.message||'No se pudo verificar el acceso.';}finally{button.disabled=false;button.innerHTML='Iniciar sesión <span>↗</span>';}});
-</script></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>Administración | Gamarra TV Multimedia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+:root{--adm-bg:#f3f6fa;--adm-ink:#102036;--adm-muted:#718096;--adm-line:#e3e9f0;--adm-coral:#ed625b}
+body.admin-body{background:var(--adm-bg);min-height:100vh}
+.admin-wrap{min-height:100vh}.admin-top{background:#071426;color:#fff;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.admin-brand{display:flex;align-items:center;gap:12px}.admin-brand img{width:43px;height:43px;object-fit:contain}.admin-brand b{display:block;font:900 13px Manrope}.admin-brand small{display:block;color:#9db0c4;font-size:9px;letter-spacing:1.6px;margin-top:4px}
+.admin-top-actions{display:flex;gap:10px;align-items:center}.admin-user{font-size:11px;color:#c5d2df}
+.admin-btn{border:0;border-radius:8px;padding:11px 15px;font-weight:800;font-size:11px;cursor:pointer;background:var(--adm-coral);color:#fff}.admin-btn.secondary{background:#e9eef4;color:#263a50}.admin-btn.danger{background:#fff0ef;color:#bd3d38}.admin-btn:disabled{opacity:.55;cursor:wait}
+.admin-main{width:min(1200px,calc(100% - 36px));margin:34px auto 70px}
+.admin-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}.admin-heading h1{font:900 clamp(25px,4vw,36px) Manrope;margin:8px 0}.admin-heading p{color:var(--adm-muted);font-size:12px;margin:0;line-height:1.6}
+.admin-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}
+.admin-nav,.admin-content,.login-card{background:#fff;border:1px solid var(--adm-line);border-radius:14px;box-shadow:0 8px 30px #10203608}
+.admin-nav{padding:12px;display:grid;gap:5px;position:sticky;top:15px}.admin-tab{border:0;background:transparent;text-align:left;padding:12px;border-radius:8px;font:700 11px "DM Sans";color:#526176;cursor:pointer}.admin-tab:hover,.admin-tab.active{background:#edf4f8;color:#102d48}.admin-content{padding:22px;min-width:0}
+.content-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}.content-head h2{font:900 20px Manrope;margin:0;text-transform:capitalize}.content-head p{font-size:11px;color:var(--adm-muted);margin:5px 0 0}
+.admin-alert{padding:12px 14px;border-radius:8px;font-size:11px;line-height:1.6;margin:0 0 16px;background:#edf6fa;color:#23475e}.admin-alert.error{background:#fff0ef;color:#9d302c}.admin-alert.success{background:#eaf7ef;color:#21633a}
+.admin-records{display:grid;gap:9px}.admin-record{border:1px solid var(--adm-line);border-radius:9px;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:14px}.record-info{min-width:0}.record-info b{display:block;font-size:12px;overflow-wrap:anywhere}.record-info small{display:block;color:var(--adm-muted);font-size:10px;margin-top:5px;overflow-wrap:anywhere}.record-actions{display:flex;gap:7px;flex-shrink:0}.record-actions button{border:0;border-radius:7px;padding:8px 10px;font-size:10px;font-weight:800;cursor:pointer}.edit-btn{background:#edf4f8;color:#21465d}.delete-btn{background:#fff0ef;color:#a63b36}
+.admin-empty{padding:28px;text-align:center;color:var(--adm-muted);font-size:12px;border:1px dashed #d5dee8;border-radius:9px}
+.admin-form-wrap{border:1px solid var(--adm-line);border-radius:10px;padding:18px;margin-bottom:18px;background:#fbfcfd}.admin-form-wrap h3{font:800 15px Manrope;margin:0 0 14px}.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.admin-field{display:grid;gap:6px}.admin-field.full{grid-column:1/-1}.admin-field label{font-size:10px;font-weight:800;color:#526176}.admin-field input,.admin-field textarea,.admin-field select{width:100%;border:1px solid #dce4eb;border-radius:7px;padding:10px;font:12px "DM Sans";color:#14253a;background:#fff}.admin-field textarea{min-height:90px;resize:vertical}.admin-field input[type=checkbox]{width:17px;height:17px}.check-field{display:flex;align-items:center;gap:9px;padding:8px 0}.form-actions{grid-column:1/-1;display:flex;gap:9px;margin-top:5px}
+.login-screen{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:24px}.login-card{width:min(450px,100%);padding:30px}.login-card h1{font:900 27px Manrope;margin:8px 0}.login-card p{font-size:12px;line-height:1.7;color:var(--adm-muted)}.login-card .admin-field{margin:14px 0}.login-card .admin-btn{width:100%;padding:14px}
+@media(max-width:800px){.admin-layout{grid-template-columns:1fr}.admin-nav{position:static;display:flex;overflow:auto}.admin-tab{white-space:nowrap}.admin-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.admin-top{padding:13px 15px;align-items:flex-start}.admin-top-actions{flex-direction:column;align-items:flex-end}.admin-user{max-width:150px;overflow-wrap:anywhere;text-align:right}.admin-main{width:calc(100% - 24px);margin-top:22px}.admin-content{padding:14px}.admin-form{grid-template-columns:1fr}.admin-field.full,.form-actions{grid-column:1}.admin-record{align-items:flex-start;flex-direction:column}.record-actions{width:100%}.record-actions button{flex:1}}
+</style>
+</head>
+<body class="admin-body">
+<div class="admin-wrap">
+<header class="admin-top">
+  <div class="admin-brand"><img src="https://cdn.phototourl.com/member/2026-11-29-c7441293-c29f-4cd4-b7fe-9ec76473815e.png" alt="Gamarra TV"><div><b>GAMARRA TV MULTIMEDIA</b><small>TELEVISIÓN · RADIO ONLINE · PLATAFORMAS DIGITALES</small></div></div>
+  <div class="admin-top-actions"><span class="admin-user" id="adminUser"></span><button class="admin-btn secondary" id="logoutButton" hidden>Cerrar sesión</button></div>
+</header>
+<section class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <span class="eyebrow">ACCESO SEGURO</span><h1>Panel administrativo</h1>
+    <p>Ingresa con tu cuenta de Gamarra TV Multimedia. Los permisos se verifican con Supabase.</p>
+    <form id="loginForm">
+      <div class="admin-field"><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="username" required placeholder="correo@ejemplo.com"></div>
+      <div class="admin-field"><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" required placeholder="Tu contraseña"></div>
+      <button class="admin-btn" id="loginButton" type="submit">Iniciar sesión</button>
+    </form>
+    <div id="loginMessage" class="admin-alert" role="status" aria-live="polite" hidden></div>
+    <p><a href="/">← Volver al sitio web</a></p>
+  </div>
+</section>
+<main class="admin-main" id="dashboard" hidden>
+  <div class="admin-heading"><div><span class="eyebrow">CENTRO DE CONTROL</span><h1>Administración de contenidos</h1><p>Gestiona la información que se publica en Gamarra TV Multimedia.</p></div><a class="admin-btn secondary" href="/" target="_blank" rel="noopener">Ver sitio web ↗</a></div>
+  <div id="globalMessage" class="admin-alert" hidden role="status" aria-live="polite"></div>
+  <div class="admin-layout">
+    <nav class="admin-nav" id="adminTabs" aria-label="Secciones administrativas">
+      <button class="admin-tab active" data-table="canales">📺 Canales</button>
+      <button class="admin-tab" data-table="emisoras">📻 Emisoras</button>
+      <button class="admin-tab" data-table="noticias">📰 Noticias</button>
+      <button class="admin-tab" data-table="programas">🎬 Programas</button>
+      <button class="admin-tab" data-table="podcasts">🎧 Podcasts</button>
+      <button class="admin-tab" data-table="especiales">⭐ Especiales</button>
+      <button class="admin-tab" data-table="infantil">🧒 Infantil</button>
+      <button class="admin-tab" data-table="banners">🖼️ Banners</button>
+    </nav>
+    <section class="admin-content">
+      <div class="content-head"><div><h2 id="tableTitle">Canales</h2><p id="tableDescription">Administra los canales de televisión.</p></div><button class="admin-btn" id="addButton">＋ Nuevo registro</button></div>
+      <div id="formArea"></div>
+      <div id="records" class="admin-records" aria-live="polite"><div class="admin-empty">Cargando registros…</div></div>
+    </section>
+  </div>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body></html>
